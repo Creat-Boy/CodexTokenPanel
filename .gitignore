@@ -1,0 +1,15 @@
+# Runtime output
+*.log
+dock-error.log
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

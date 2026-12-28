@@ -1,0 +1,256 @@
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Token Dock"
+    Width="500"
+    Height="34"
+    WindowStyle="None"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ShowInTaskbar="False"
+    Topmost="True"
+    ResizeMode="NoResize"
+    WindowStartupLocation="Manual"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    FontFamily="Segoe UI Variable, Microsoft YaHei UI"
+    TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style x:Key="MutedText" TargetType="{x:Type TextBlock}">
+      <Setter Property="Foreground" Value="#667085"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="CompactLabel" TargetType="{x:Type TextBlock}">
+      <Setter Property="Foreground" Value="#667085"/>
+      <Setter Property="FontSize" Value="9"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,4,0"/>
+    </Style>
+    <Style x:Key="CompactValue" TargetType="{x:Type TextBlock}">
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="MetricLabel" TargetType="{x:Type TextBlock}">
+      <Setter Property="Foreground" Value="#667085"/>
+      <Setter Property="FontSize" Value="9"/>
+      <Setter Property="Margin" Value="0,0,0,3"/>
+    </Style>
+    <Style x:Key="MetricValue" TargetType="{x:Type TextBlock}">
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="MetricSub" TargetType="{x:Type TextBlock}">
+      <Setter Property="Foreground" Value="#98A2B3"/>
+      <Setter Property="FontSize" Value="9"/>
+      <Setter Property="Margin" Value="0,3,0,0"/>
+    </Style>
+    <Style x:Key="MetricCard" TargetType="{x:Type Border}">
+      <Setter Property="Background" Value="#F8FAFC"/>
+      <Setter Property="BorderBrush" Value="#E4E9F1"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="Padding" Value="8,6,8,6"/>
+      <Setter Property="Margin" Value="2,0,2,0"/>
+    </Style>
+    <Style x:Key="ModeButton" TargetType="{x:Type Button}">
+      <Setter Property="Width" Value="20"/>
+      <Setter Property="Height" Value="20"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#667085"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="ButtonSurface" Background="{TemplateBinding Background}" CornerRadius="6">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ButtonSurface" Property="Background" Value="#EAF2FF"/>
+                <Setter Property="Foreground" Value="#2563EB"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="ButtonSurface" Property="Background" Value="#DBEAFE"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border x:Name="ShellBorder" CornerRadius="12" Background="#FFFFFFFF" BorderBrush="#D0D7E2" BorderThickness="1">
+    <Border.ContextMenu>
+      <ContextMenu>
+        <MenuItem x:Name="RefreshMenuItem" Header="立即刷新余额"/>
+        <MenuItem x:Name="ExpandMenuItem" Header="展开 / 收起"/>
+        <Separator/>
+        <MenuItem x:Name="ExitMenuItem" Header="退出常驻栏（关闭快捷键）"/>
+      </ContextMenu>
+    </Border.ContextMenu>
+
+    <Grid>
+      <Grid x:Name="CompactView" Margin="11,0,9,0">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+          <Ellipse x:Name="CompactStatusDot" Width="6" Height="6" Fill="#98A2B3" Margin="0,0,6,0" VerticalAlignment="Center"/>
+          <TextBlock Text="TOKEN" Foreground="#2563EB" FontSize="8" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <TextBlock Text="余额" Style="{StaticResource CompactLabel}"/>
+          <TextBlock x:Name="CompactBalance" Text="—" Foreground="#111827" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <Border Width="1" Height="12" Background="#E2E8F0" Margin="0,0,10,0"/>
+          <TextBlock Text="本次" Style="{StaticResource CompactLabel}"/>
+          <TextBlock x:Name="CompactTokens" Text="—" Style="{StaticResource CompactValue}" Margin="0,0,10,0"/>
+          <Border Width="1" Height="12" Background="#E2E8F0" Margin="0,0,10,0"/>
+          <TextBlock Text="上下文" Style="{StaticResource CompactLabel}"/>
+          <TextBlock x:Name="CompactContext" Text="—" Style="{StaticResource CompactValue}" Foreground="#2563EB" Margin="0,0,10,0"/>
+          <Border Width="1" Height="12" Background="#E2E8F0" Margin="0,0,10,0"/>
+          <TextBlock Text="缓存" Style="{StaticResource CompactLabel}"/>
+          <TextBlock x:Name="CompactCache" Text="—" Style="{StaticResource CompactValue}" Foreground="#0F9F6E" Margin="0,0,8,0"/>
+          <Button x:Name="BottomModeButton" Content="右侧" Style="{StaticResource ModeButton}" Width="36" Height="20" Background="#EFF6FF" Foreground="#2563EB" FontSize="9" FontWeight="SemiBold" ToolTip="停靠到右侧并切换为竖排" Margin="0,0,4,0"/>
+          <TextBlock x:Name="CompactLatency" Text="连接中" Foreground="#98A2B3" FontSize="8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <TextBlock x:Name="CompactGlyph" Text="⌃" Foreground="#667085" FontSize="11" VerticalAlignment="Center" Margin="0,0,0,1"/>
+        </StackPanel>
+      </Grid>
+
+      <Grid x:Name="ExpandedView" Margin="12,9,12,9" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="2,0,2,6">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Ellipse x:Name="ExpStatusDot" Width="6" Height="6" Fill="#98A2B3" Margin="0,0,6,0" VerticalAlignment="Center"/>
+            <TextBlock Text="TOKEN 实时常驻" Foreground="#111827" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock Text="DeepSeek × Codex" Foreground="#2563EB" FontSize="8" Margin="8,1,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock x:Name="ExpUpdate" Text="正在连接…" Style="{StaticResource MutedText}" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <UniformGrid Grid.Row="1" Rows="1" Columns="5" Margin="-2,0,-2,0">
+          <Border Style="{StaticResource MetricCard}" Background="#EFF6FF" BorderBrush="#BFD5FF">
+            <StackPanel>
+              <TextBlock Text="DeepSeek 余额" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="ExpBalance" Text="—" FontSize="18" FontWeight="Bold" Foreground="#111827"/>
+              <TextBlock x:Name="ExpBalanceMeta" Text="官方接口" Style="{StaticResource MetricSub}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource MetricCard}">
+            <StackPanel>
+              <TextBlock Text="本次累计" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="ExpTokens" Text="—" Style="{StaticResource MetricValue}"/>
+              <TextBlock x:Name="ExpTokensSub" Text="tokens" Style="{StaticResource MetricSub}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource MetricCard}">
+            <StackPanel>
+              <TextBlock Text="上下文" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="ExpContext" Text="—" Style="{StaticResource MetricValue}" Foreground="#2563EB"/>
+              <TextBlock x:Name="ExpContextSub" Text="—" Style="{StaticResource MetricSub}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource MetricCard}">
+            <StackPanel>
+              <TextBlock Text="缓存命中" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="ExpCache" Text="—" Style="{StaticResource MetricValue}" Foreground="#0F9F6E"/>
+              <TextBlock x:Name="ExpCacheSub" Text="输入占比" Style="{StaticResource MetricSub}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource MetricCard}">
+            <StackPanel>
+              <TextBlock Text="输出" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="ExpOutput" Text="—" Style="{StaticResource MetricValue}"/>
+              <TextBlock x:Name="ExpOutputSub" Text="含思考 —" Style="{StaticResource MetricSub}"/>
+            </StackPanel>
+          </Border>
+        </UniformGrid>
+
+        <Grid Grid.Row="2" Margin="2,7,2,0">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <TextBlock Text="缓存 / 未命中" Foreground="#7C899B" FontSize="8" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ExpInputs" Text="—" Foreground="#475467" FontSize="8" FontWeight="SemiBold" Margin="5,0,0,0" VerticalAlignment="Center"/>
+            <Border Width="1" Height="9" Background="#DDE3EC" Margin="8,0,8,0"/>
+            <TextBlock Text="非峰谷估算" Foreground="#7C899B" FontSize="8" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ExpEstimate" Text="—" Foreground="#B45309" FontSize="8" FontWeight="SemiBold" Margin="5,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="Ctrl+Alt+T 显隐 · 点击收起 · 右键菜单" Foreground="#8A96A8" FontSize="8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+      </Grid>
+
+      <Grid x:Name="RightView" Margin="12,9,12,9" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="2,0,0,6">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Ellipse x:Name="RightStatusDot" Width="6" Height="6" Fill="#98A2B3" Margin="0,0,6,0" VerticalAlignment="Center"/>
+            <TextBlock Text="TOKEN" Foreground="#2563EB" FontSize="9" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="竖排常驻" Foreground="#111827" FontSize="11" FontWeight="SemiBold" Margin="7,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button x:Name="RightModeButton" Content="底部" Style="{StaticResource ModeButton}" Width="36" Height="20" Background="#EFF6FF" Foreground="#2563EB" FontSize="9" FontWeight="SemiBold" ToolTip="切换到底部横排" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="#EFF6FF" BorderBrush="#BFD5FF" BorderThickness="1" CornerRadius="9" Padding="10,7,10,7">
+          <StackPanel>
+            <TextBlock Text="DeepSeek 余额" Foreground="#667085" FontSize="8"/>
+            <TextBlock x:Name="RightBalance" Text="—" Foreground="#111827" FontSize="22" FontWeight="Bold" Margin="0,2,0,0"/>
+            <TextBlock x:Name="RightBalanceMeta" Text="官方接口" Foreground="#98A2B3" FontSize="8" Margin="0,2,0,0"/>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="0,6,0,0">
+          <Border Background="#F8FAFC" BorderBrush="#E4E9F1" BorderThickness="1" CornerRadius="8" Padding="9,5,9,5" Margin="0,0,0,3">
+            <Grid>
+              <TextBlock Text="本次累计" Foreground="#667085" FontSize="9" VerticalAlignment="Center"/>
+              <StackPanel HorizontalAlignment="Right">
+                <TextBlock x:Name="RightTokens" Text="—" Foreground="#111827" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="RightTokensSub" Text="tokens" Foreground="#98A2B3" FontSize="8" HorizontalAlignment="Right"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Border Background="#F8FAFC" BorderBrush="#E4E9F1" BorderThickness="1" CornerRadius="8" Padding="9,5,9,5" Margin="0,0,0,3">
+            <Grid>
+              <TextBlock Text="上下文" Foreground="#667085" FontSize="9" VerticalAlignment="Center"/>
+              <StackPanel HorizontalAlignment="Right">
+                <TextBlock x:Name="RightContext" Text="—" Foreground="#2563EB" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="RightContextSub" Text="—" Foreground="#98A2B3" FontSize="8" HorizontalAlignment="Right"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Border Background="#F8FAFC" BorderBrush="#E4E9F1" BorderThickness="1" CornerRadius="8" Padding="9,5,9,5" Margin="0,0,0,3">
+            <Grid>
+              <TextBlock Text="缓存命中" Foreground="#667085" FontSize="9" VerticalAlignment="Center"/>
+              <TextBlock x:Name="RightCache" Text="—" Foreground="#0F9F6E" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <Border Background="#F8FAFC" BorderBrush="#E4E9F1" BorderThickness="1" CornerRadius="8" Padding="9,5,9,5">
+            <Grid>
+              <TextBlock Text="输出" Foreground="#667085" FontSize="9" VerticalAlignment="Center"/>
+              <StackPanel HorizontalAlignment="Right">
+                <TextBlock x:Name="RightOutput" Text="—" Foreground="#111827" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="RightReasoning" Text="思考 —" Foreground="#98A2B3" FontSize="8" HorizontalAlignment="Right"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="4" Margin="1,6,1,0">
+          <TextBlock x:Name="RightEstimate" Text="估算 —" Foreground="#B45309" FontSize="8" FontWeight="SemiBold" HorizontalAlignment="Left"/>
+          <TextBlock x:Name="RightUpdate" Text="Ctrl+Alt+T" Foreground="#8A96A8" FontSize="8" HorizontalAlignment="Right"/>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

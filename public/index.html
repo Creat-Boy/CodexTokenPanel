@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Token 实时面板</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="panel">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">T</span>
+          <div>
+            <h1>Token 实时面板</h1>
+            <p>Codex × DeepSeek</p>
+          </div>
+        </div>
+        <span id="liveBadge" class="badge loading">
+          <span class="dot"></span>
+          <span id="liveText">连接中</span>
+        </span>
+      </header>
+
+      <section class="balance-card" aria-labelledby="balanceLabel">
+        <div class="card-heading">
+          <div>
+            <span id="balanceLabel" class="eyebrow">DeepSeek 官方余额</span>
+            <span id="modelChip" class="chip hidden"></span>
+          </div>
+          <button id="refreshButton" class="refresh-button" type="button" aria-label="立即刷新余额" title="立即刷新余额">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+        <div id="balanceValue" class="balance-value">—</div>
+        <div id="balanceMeta" class="balance-meta">正在读取官方余额…</div>
+      </section>
+
+      <section class="session-card" aria-labelledby="sessionTitle">
+        <div class="section-heading">
+          <div>
+            <span id="sessionTitle" class="eyebrow">当前会话累计</span>
+            <span class="note">每次模型调用累计计量</span>
+          </div>
+          <span id="estimateChip" class="estimate hidden"></span>
+        </div>
+
+        <div class="hero-row">
+          <div>
+            <div id="totalTokens" class="hero-value">—</div>
+            <div class="hero-label">tokens</div>
+          </div>
+          <div class="context-block">
+            <div class="context-copy">
+              <span>上下文占用</span>
+              <strong id="contextPercent">—</strong>
+            </div>
+            <div class="progress" aria-label="上下文占用">
+              <span id="contextBar"></span>
+            </div>
+            <div id="contextMeta" class="context-meta">等待会话数据</div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span>缓存命中</span>
+            <strong id="cacheRate">—</strong>
+          </div>
+          <div class="metric">
+            <span>未命中输入</span>
+            <strong id="uncachedInput">—</strong>
+          </div>
+          <div class="metric">
+            <span>输出</span>
+            <strong id="outputTokens">—</strong>
+          </div>
+          <div class="metric">
+            <span>其中思考</span>
+            <strong id="reasoningTokens">—</strong>
+          </div>
+        </div>
+
+        <div class="input-breakdown">
+          <div class="breakdown-copy">
+            <span>输入构成</span>
+            <span id="inputSummary">—</span>
+          </div>
+          <div class="stacked-bar" aria-label="缓存输入和未命中输入占比">
+            <span id="cachedBar" class="cached"></span>
+            <span id="uncachedBar" class="uncached"></span>
+          </div>
+          <div class="legend">
+            <span><i class="legend-dot cached-dot"></i>缓存命中 <b id="cachedInput">—</b></span>
+            <span><i class="legend-dot uncached-dot"></i>未命中 <b id="uncachedLegend">—</b></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="updatedAt">等待刷新</span>
+        <span class="privacy">仅显示数值，不读取对话内容</span>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
